@@ -5,11 +5,11 @@ public class TerrainController : MonoBehaviour
     [SerializeField] private float initialSpeed=1;
     [SerializeField] private Transform breakingPoint;
     private PlaneController[] _planes;
+    public float speed;
     void Start()
     {
-        
+        speed = initialSpeed;
         _planes = GetComponentsInChildren<PlaneController>();
-        
     }
 
     public void Update()
@@ -28,6 +28,6 @@ public class TerrainController : MonoBehaviour
     public void FixedUpdate()
     {
         transform.position=new Vector3(transform.position.x,transform.position.y,
-            transform.position.z-(initialSpeed*Time.fixedDeltaTime));
+            transform.position.z-(speed*Time.fixedDeltaTime));
     }
 }

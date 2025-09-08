@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlaneController : MonoBehaviour
 {
     [SerializeField] private GameObject barrierPrefab,barPrefab;
-    private const string OBSTACLES_TAG = "Obstacles";
+    public const string OBSTACLES_TAG = "Obstacles";
     private Transform[][] _spawnPoints;
     void Start()
     {

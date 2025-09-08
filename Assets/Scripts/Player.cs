@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -82,5 +83,12 @@ public class Player : MonoBehaviour
             Mathf.Lerp(transform.position.x,_currentLane.position.x,_hFac),
             Mathf.Lerp(transform.position.y,_currentLane.position.y,_vFac)
         );
+    }
+    public void OnTriggerEnter(Collider other)
+    {
+        if (other.transform.parent.tag.Equals(PlaneController.OBSTACLES_TAG))
+        {
+            GetComponentInParent<GameController>().GameOver();
+        }
     }
 }
