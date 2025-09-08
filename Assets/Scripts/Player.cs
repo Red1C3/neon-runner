@@ -4,18 +4,20 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private Transform middleLane,leftLane,rightLane;
     [SerializeField] private float speed=1;
-    private float _hFac;
-    private Transform _currentLane;
-
+    private float _hFac,_vFac;
+    private Transform _currentLane,_lanes;
+    private const float LerpThreshold = 0.1f;
     public void Start()
     {
-        _hFac = 0;
+        _hFac = 1;
+        _vFac = 1;
         _currentLane = middleLane;
+        _lanes = _currentLane.parent;
     }
 
     public void Update()
     {
-        if (Input.GetKeyDown(KeyCode.RightArrow))
+        if (Input.GetKeyDown(KeyCode.RightArrow) && _hFac>LerpThreshold)
         {
             if(_currentLane == rightLane)
             {
@@ -30,7 +32,7 @@ public class Player : MonoBehaviour
                 _currentLane = rightLane;
                 _hFac = 0;
             }
-        }else if (Input.GetKeyDown(KeyCode.LeftArrow))
+        }else if (Input.GetKeyDown(KeyCode.LeftArrow) && _hFac>LerpThreshold)
         {
             if(_currentLane == rightLane)
             {
@@ -46,12 +48,39 @@ public class Player : MonoBehaviour
                 _hFac = 0;
             }
         }
+
+        if (Input.GetKeyDown(KeyCode.UpArrow) && _vFac>LerpThreshold)
+        {
+            _vFac = 0;
+            _lanes.position = new Vector3(0, 3, 0);
+        }
+
+        if (_vFac>1-LerpThreshold && _lanes.position.y.Equals(3))
+        {
+            _vFac = 0;
+            _lanes.position = new Vector3(0, 1, 0);
+        }
+
+        if (Input.GetKeyDown(KeyCode.DownArrow) && _vFac > LerpThreshold)
+        {
+            _vFac = 0;
+            _lanes.position = new Vector3(0, 0, 0);
+        }
+
+        if (_vFac > 1 - LerpThreshold && _lanes.position.y.Equals(0))
+        {
+            _vFac = 0;
+            _lanes.position = new Vector3(0, 1, 0);
+        }
     }
 
     public void FixedUpdate()
     {
         _hFac = Mathf.Clamp(_hFac+Time.fixedDeltaTime*speed,0,1);
-        transform.position=Vector3.Lerp(transform.position,_currentLane.position,
-            _hFac);
+        _vFac = Mathf.Clamp(_vFac+Time.fixedDeltaTime*speed,0,1);
+        transform.position = new Vector3(
+            Mathf.Lerp(transform.position.x,_currentLane.position.x,_hFac),
+            Mathf.Lerp(transform.position.y,_currentLane.position.y,_vFac)
+        );
     }
 }
