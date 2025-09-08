@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class TerrainController : MonoBehaviour
 {
+    public const string CoinTag= "Coin";
     [SerializeField] private float initialSpeed=1;
     [SerializeField] private Transform breakingPoint;
     private PlaneController[] _planes;
     public float speed;
-    public float distanceTraveled { get; private set; }
+    public float DistanceTraveled { get; private set; }
     void Start()
     {
         speed = initialSpeed;
@@ -28,7 +29,7 @@ public class TerrainController : MonoBehaviour
     }
     public void FixedUpdate()
     {
-        distanceTraveled += speed * Time.fixedDeltaTime;
+        DistanceTraveled += speed * Time.fixedDeltaTime;
         
         transform.position=new Vector3(transform.position.x,transform.position.y,
             transform.position.z-(speed*Time.fixedDeltaTime));

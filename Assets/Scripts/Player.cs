@@ -8,8 +8,10 @@ public class Player : MonoBehaviour
     private float _hFac,_vFac;
     private Transform _currentLane,_lanes;
     private const float LerpThreshold = 0.1f;
+    public int Coins { private set; get; }
     public void Start()
     {
+        Coins = 0;
         _hFac = 1;
         _vFac = 1;
         _currentLane = middleLane;
@@ -89,6 +91,12 @@ public class Player : MonoBehaviour
         if (other.transform.parent.tag.Equals(PlaneController.OBSTACLES_TAG))
         {
             GetComponentInParent<GameController>().GameOver();
+        }
+
+        if (other.transform.tag.Equals(TerrainController.CoinTag))
+        {
+            Coins++;
+            Destroy(other.gameObject);
         }
     }
 }
