@@ -21,6 +21,7 @@ public class TerrainController : MonoBehaviour
             {
                 plane.transform.localPosition=new Vector3(plane.transform.localPosition.x,plane.transform.localPosition.y,
                     plane.transform.localPosition.z+plane.transform.localScale.z*20);
+                plane.RebuildPlane();
             }
         }
     }

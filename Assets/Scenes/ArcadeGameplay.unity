@@ -751,7 +751,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f718fcfa924d027a1a7c0fc4b7d4e624, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialSpeed: 0
+  initialSpeed: 5
   breakingPoint: {fileID: 2135632765}
 --- !u!1 &1658203471
 GameObject:

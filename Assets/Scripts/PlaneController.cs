@@ -18,8 +18,6 @@ public class PlaneController : MonoBehaviour
                 _spawnPoints[i][j].localScale = new Vector3(1,1,0.1f);
             }
         }
-        
-        RebuildPlane();
     }
 
     public void RebuildPlane()
