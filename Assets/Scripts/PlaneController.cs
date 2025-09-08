@@ -25,7 +25,7 @@ public class PlaneController : MonoBehaviour
         var obstecales=GameObject.FindGameObjectsWithTag(OBSTACLES_TAG);
         foreach (var obstecale in obstecales)
         {
-            if (obstecale.transform.parent == transform)
+            if (obstecale.transform.parent.parent == transform)
             {
                 Destroy(obstecale.gameObject);
             }
