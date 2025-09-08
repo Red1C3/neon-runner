@@ -300,6 +300,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf1d535291589befdbf3e528645af6de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  barrierPrefab: {fileID: 5987198021831993193, guid: 19be805126553e28f9e72f050efad86a, type: 3}
+  barPrefab: {fileID: 5987198021831993193, guid: 5c67b91e314520c378044ce7230420d6, type: 3}
 --- !u!1 &915208882
 GameObject:
   m_ObjectHideFlags: 0
@@ -450,6 +452,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf1d535291589befdbf3e528645af6de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  barrierPrefab: {fileID: 5987198021831993193, guid: 19be805126553e28f9e72f050efad86a, type: 3}
+  barPrefab: {fileID: 5987198021831993193, guid: 5c67b91e314520c378044ce7230420d6, type: 3}
 --- !u!1 &966905318
 GameObject:
   m_ObjectHideFlags: 0

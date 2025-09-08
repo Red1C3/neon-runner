@@ -2,17 +2,53 @@ using UnityEngine;
 
 public class PlaneController : MonoBehaviour
 {
-    private Transform[][] spawnPoints;
+    [SerializeField] private GameObject barrierPrefab,barPrefab;
+    private const string OBSTACLES_TAG = "Obstacles";
+    private Transform[][] _spawnPoints;
     void Start()
     {
-        spawnPoints = new Transform[10][];
+        _spawnPoints = new Transform[10][];
         for (int i = 0; i < 10; i++)
         {
-            spawnPoints[i] = new Transform[3];
+            _spawnPoints[i] = new Transform[3];
             for (int j = 0; j < 3; j++)
             {
-                spawnPoints[i][j] = Instantiate(new GameObject(),transform).transform;
-                spawnPoints[i][j].localPosition = new Vector3(-3+j*3,0,-5+i);
+                _spawnPoints[i][j] = Instantiate(new GameObject(),transform).transform;
+                _spawnPoints[i][j].localPosition = new Vector3(-3+j*3,0,-5+i);
+                _spawnPoints[i][j].localScale = new Vector3(1,1,0.1f);
+            }
+        }
+        
+        RebuildPlane();
+    }
+
+    public void RebuildPlane()
+    {
+        var obstecales=GameObject.FindGameObjectsWithTag(OBSTACLES_TAG);
+        foreach (var obstecale in obstecales)
+        {
+            if (obstecale.transform.parent == transform)
+            {
+                Destroy(obstecale.gameObject);
+            }
+        }
+
+        foreach (var spawnPointsColumn in _spawnPoints)
+        {
+            foreach (var spawnPoint in spawnPointsColumn)
+            {
+                var rand = Random.Range(0.0f, 1.0f);
+                if (rand < 0.5f)
+                {
+                    if (rand < 0.25f)
+                    {
+                        Instantiate(barrierPrefab, spawnPoint.position+Vector3.up*0.5f, spawnPoint.rotation,spawnPoint);
+                    }
+                    else
+                    {
+                        Instantiate(barPrefab, spawnPoint.position+Vector3.up*1.5f, spawnPoint.rotation,spawnPoint);
+                    }
+                }
             }
         }
     }
