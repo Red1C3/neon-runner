@@ -7,6 +7,8 @@ TagManager:
   - Plane
   - Obstacles
   - Coin
+  - Score
+  - Coins
   layers:
   - Default
   - TransparentFX
