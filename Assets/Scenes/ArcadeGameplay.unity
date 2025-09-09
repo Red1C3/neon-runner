@@ -605,6 +605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   barrierPrefab: {fileID: 5987198021831993193, guid: 19be805126553e28f9e72f050efad86a, type: 3}
   barPrefab: {fileID: 5987198021831993193, guid: 5c67b91e314520c378044ce7230420d6, type: 3}
+  columnsCount: 7
 --- !u!1 &650022115
 GameObject:
   m_ObjectHideFlags: 0
@@ -1018,6 +1019,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   barrierPrefab: {fileID: 5987198021831993193, guid: 19be805126553e28f9e72f050efad86a, type: 3}
   barPrefab: {fileID: 5987198021831993193, guid: 5c67b91e314520c378044ce7230420d6, type: 3}
+  columnsCount: 7
 --- !u!1 &966905318
 GameObject:
   m_ObjectHideFlags: 0
