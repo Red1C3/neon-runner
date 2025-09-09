@@ -27,5 +27,6 @@ public class GameController : MonoBehaviour
     public void ReloadScene()
     {
         SceneManager.LoadScene("Scenes/ArcadeGameplay");
+        Time.timeScale = 1.0f;
     }
 }
