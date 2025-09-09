@@ -3,12 +3,14 @@ using UnityEngine;
 public class PlaneController : MonoBehaviour
 {
     [SerializeField] private GameObject barrierPrefab,barPrefab;
+    [SerializeField] private int columnsCount=10;
     public const string OBSTACLES_TAG = "Obstacles";
     private Transform[][] _spawnPoints;
     void Start()
     {
-        _spawnPoints = new Transform[10][];
-        for (int i = 0; i < 10; i++)
+        _spawnPoints = new Transform[columnsCount][];
+        var zStep = 0.0f;
+        for (int i = 0; i < columnsCount; i++)
         {
             _spawnPoints[i] = new Transform[3];
             for (int j = 0; j < 3; j++)
@@ -24,9 +26,11 @@ public class PlaneController : MonoBehaviour
                     xOffset = 0.2f;
                 }
                 _spawnPoints[i][j] = Instantiate(new GameObject(),transform).transform;
-                _spawnPoints[i][j].localPosition = new Vector3(-3+j*3 + xOffset,0,-5+i);
+                _spawnPoints[i][j].localPosition = new Vector3(-3+j*3 + xOffset,0,-5+zStep);
                 _spawnPoints[i][j].localScale = new Vector3(1,1,0.1f);
             }
+
+            zStep += 10.0f / ((float)columnsCount);
         }
     }
 
