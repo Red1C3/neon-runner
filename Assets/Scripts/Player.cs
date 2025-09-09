@@ -92,11 +92,10 @@ public class Player : MonoBehaviour
         {
             Coins++;
             Destroy(other.gameObject);
+            GetComponentInParent<GameController>().AddScore(1,true);
         } else if (other.transform.parent.tag.Equals(PlaneController.OBSTACLES_TAG))
         {
             GetComponentInParent<GameController>().GameOver();
         }
-
-        
     }
 }

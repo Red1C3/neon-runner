@@ -9,24 +9,41 @@ public class GameController : MonoBehaviour
     [SerializeField] private TerrainController terrainController;
     [SerializeField] private Player player;
     [SerializeField] private GameObject gameOverPanel;
+    private float _score;
 
+    public void Start()
+    {
+        _score = 0;
+    }
     public void LateUpdate()
     {
         coinsText.text=player.Coins.ToString();
-        scoreText.text = Mathf.RoundToInt(terrainController.DistanceTraveled).ToString();
+        scoreText.text = Mathf.RoundToInt(_score).ToString();
+        gameOverCoinsText.text="Coins "+player.Coins;
+        gameOverScoreText.text= "Score "+Mathf.RoundToInt(_score);
     }
 
     public void GameOver()
     {
         Time.timeScale = 0.0f;
         gameOverPanel.SetActive(true);
-        gameOverCoinsText.text="Coins "+player.Coins;
-        gameOverScoreText.text= "Score "+Mathf.RoundToInt(terrainController.DistanceTraveled);
     }
 
     public void ReloadScene()
     {
         SceneManager.LoadScene("Scenes/ArcadeGameplay");
         Time.timeScale = 1.0f;
+    }
+
+    public void AddScore(float amount,bool sqrt)
+    {
+        if (sqrt)
+        {
+            _score += amount*Mathf.Sqrt(terrainController.DistanceTraveled);
+        }
+        else
+        {
+            _score += amount;
+        }
     }
 }

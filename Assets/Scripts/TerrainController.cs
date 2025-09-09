@@ -5,6 +5,7 @@ public class TerrainController : MonoBehaviour
     public const string CoinTag= "Coin";
     [SerializeField] private float initialSpeed=1;
     [SerializeField] private Transform breakingPoint;
+    [SerializeField] private float speedMultiplier=1;
     private PlaneController[] _planes;
     public float speed;
     public float DistanceTraveled { get; private set; }
@@ -26,6 +27,8 @@ public class TerrainController : MonoBehaviour
                 plane.RebuildPlane();
             }
         }
+        speed+=Time.deltaTime*speedMultiplier;
+        GetComponentInParent<GameController>().AddScore(Time.deltaTime*speed,false);
     }
     public void FixedUpdate()
     {
