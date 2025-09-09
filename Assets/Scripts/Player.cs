@@ -4,7 +4,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private Transform middleLane,leftLane,rightLane;
-    [SerializeField] private float speed=1;
+    [SerializeField] private float hSpeed=1,vSpeed=1;
     private float _hFac,_vFac;
     private Transform _currentLane,_lanes;
     private const float LerpThreshold = 0.1f;
@@ -79,8 +79,8 @@ public class Player : MonoBehaviour
 
     public void FixedUpdate()
     {
-        _hFac = Mathf.Clamp(_hFac+Time.fixedDeltaTime*speed,0,1);
-        _vFac = Mathf.Clamp(_vFac+Time.fixedDeltaTime*speed,0,1);
+        _hFac = Mathf.Clamp(_hFac+Time.fixedDeltaTime*hSpeed,0,1);
+        _vFac = Mathf.Clamp(_vFac+Time.fixedDeltaTime*vSpeed,0,1);
         transform.position = new Vector3(
             Mathf.Lerp(transform.position.x,_currentLane.position.x,_hFac),
             Mathf.Lerp(transform.position.y,_currentLane.position.y,_vFac)
