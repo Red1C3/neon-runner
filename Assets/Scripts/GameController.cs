@@ -18,7 +18,7 @@ public class GameController : MonoBehaviour
 
     public void GameOver()
     {
-        terrainController.speed=0;
+        Time.timeScale = 0.0f;
         gameOverPanel.SetActive(true);
         gameOverCoinsText.text="Coins "+player.Coins;
         gameOverScoreText.text= "Score "+Mathf.RoundToInt(terrainController.DistanceTraveled);

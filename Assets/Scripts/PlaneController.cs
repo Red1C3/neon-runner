@@ -13,8 +13,18 @@ public class PlaneController : MonoBehaviour
             _spawnPoints[i] = new Transform[3];
             for (int j = 0; j < 3; j++)
             {
+                var xOffset = 0.0f;
+                if (j == 0)
+                {
+                    xOffset = -0.2f;
+                }
+
+                if (j == 2)
+                {
+                    xOffset = 0.2f;
+                }
                 _spawnPoints[i][j] = Instantiate(new GameObject(),transform).transform;
-                _spawnPoints[i][j].localPosition = new Vector3(-3+j*3,0,-5+i);
+                _spawnPoints[i][j].localPosition = new Vector3(-3+j*3 + xOffset,0,-5+i);
                 _spawnPoints[i][j].localScale = new Vector3(1,1,0.1f);
             }
         }
