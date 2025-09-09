@@ -1,12 +1,14 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI coinsText,scoreText;
+    [SerializeField] private TextMeshProUGUI coinsText,scoreText,gameOverCoinsText,gameOverScoreText;
     [SerializeField] private TerrainController terrainController;
     [SerializeField] private Player player;
+    [SerializeField] private GameObject gameOverPanel;
 
     public void LateUpdate()
     {
@@ -17,5 +19,13 @@ public class GameController : MonoBehaviour
     public void GameOver()
     {
         terrainController.speed=0;
+        gameOverPanel.SetActive(true);
+        gameOverCoinsText.text="Coins "+player.Coins;
+        gameOverScoreText.text= "Score "+Mathf.RoundToInt(terrainController.DistanceTraveled);
+    }
+
+    public void ReloadScene()
+    {
+        SceneManager.LoadScene("Scenes/ArcadeGameplay");
     }
 }

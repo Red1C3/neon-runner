@@ -88,15 +88,17 @@ public class Player : MonoBehaviour
     }
     public void OnTriggerEnter(Collider other)
     {
-        if (other.transform.parent.tag.Equals(PlaneController.OBSTACLES_TAG))
-        {
-            GetComponentInParent<GameController>().GameOver();
-        }
-
         if (other.transform.tag.Equals(TerrainController.CoinTag))
         {
             Coins++;
             Destroy(other.gameObject);
         }
+        
+        if (other.transform.parent.tag.Equals(PlaneController.OBSTACLES_TAG))
+        {
+            GetComponentInParent<GameController>().GameOver();
+        }
+
+        
     }
 }
