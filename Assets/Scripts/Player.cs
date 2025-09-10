@@ -1,4 +1,5 @@
 using System;
+using UnityEditor.Animations;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -8,6 +9,9 @@ public class Player : MonoBehaviour
     private float _hFac,_vFac;
     private Transform _currentLane,_lanes;
     private const float LerpThreshold = 0.1f;
+    private Animator _animator;
+    private const string JumpBoolName = "Jump";
+    private const string RollBoolName = "Roll";
     public int Coins { private set; get; }
     public void Start()
     {
@@ -16,6 +20,7 @@ public class Player : MonoBehaviour
         _vFac = 1;
         _currentLane = middleLane;
         _lanes = _currentLane.parent;
+        _animator=GetComponentInChildren<Animator>();
     }
 
     public void Update()
@@ -56,24 +61,28 @@ public class Player : MonoBehaviour
         {
             _vFac = 0;
             _lanes.position = new Vector3(0, 3, 0);
+            _animator.SetBool(JumpBoolName,true);
         }
 
         if (_vFac>1-LerpThreshold && _lanes.position.y.Equals(3))
         {
             _vFac = 0;
             _lanes.position = new Vector3(0, 1, 0);
+            _animator.SetBool(JumpBoolName,false);
         }
 
         if (Input.GetKeyDown(KeyCode.DownArrow) && _vFac > LerpThreshold)
         {
             _vFac = 0;
             _lanes.position = new Vector3(0, 0, 0);
+            _animator.SetBool(RollBoolName,true);
         }
 
         if (_vFac > 1 - LerpThreshold && _lanes.position.y.Equals(0))
         {
             _vFac = 0;
             _lanes.position = new Vector3(0, 1, 0);
+            _animator.SetBool(RollBoolName,false);
         }
     }
 
