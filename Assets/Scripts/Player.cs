@@ -62,6 +62,7 @@ public class Player : MonoBehaviour
             _vFac = 0;
             _lanes.position = new Vector3(0, 3, 0);
             _animator.SetBool(JumpBoolName,true);
+            _animator.SetBool(RollBoolName,false);
         }
 
         if (_vFac>1-LerpThreshold && _lanes.position.y.Equals(3))
@@ -76,6 +77,7 @@ public class Player : MonoBehaviour
             _vFac = 0;
             _lanes.position = new Vector3(0, 0, 0);
             _animator.SetBool(RollBoolName,true);
+            _animator.SetBool(JumpBoolName,false);
         }
 
         if (_vFac > 1 - LerpThreshold && _lanes.position.y.Equals(0))
