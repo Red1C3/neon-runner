@@ -25,7 +25,10 @@ public class PlaneController : MonoBehaviour
                 {
                     xOffset = 0.2f;
                 }
-                _spawnPoints[i][j] = Instantiate(new GameObject(),transform).transform;
+
+                var spawnPointObj = new GameObject();
+                spawnPointObj.transform.parent = transform;
+                _spawnPoints[i][j] = spawnPointObj.transform;
                 _spawnPoints[i][j].localPosition = new Vector3(-3+j*3 + xOffset,0,-5+zStep);
                 _spawnPoints[i][j].localScale = new Vector3(1,1,0.1f);
             }
