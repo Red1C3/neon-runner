@@ -21,6 +21,7 @@ public class GameController : MonoBehaviour
         scoreText.text = Mathf.RoundToInt(_score).ToString();
         gameOverCoinsText.text="Coins "+player.Coins;
         gameOverScoreText.text= "Score "+Mathf.RoundToInt(_score);
+        player.SetAnimationPlaybackSpeed(terrainController.speed/terrainController.GetInitialSpeed());
     }
 
     public void GameOver()

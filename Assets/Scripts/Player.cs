@@ -113,4 +113,9 @@ public class Player : MonoBehaviour
             GetComponentInParent<GameController>().GameOver();
         }
     }
+
+    public void SetAnimationPlaybackSpeed(float speed)
+    {
+        _animator.speed = speed;
+    }
 }

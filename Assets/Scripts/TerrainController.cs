@@ -37,4 +37,9 @@ public class TerrainController : MonoBehaviour
         transform.position=new Vector3(transform.position.x,transform.position.y,
             transform.position.z-(speed*Time.fixedDeltaTime));
     }
+
+    public float GetInitialSpeed()
+    {
+        return initialSpeed;
+    }
 }
