@@ -1175,6 +1175,7 @@ MonoBehaviour:
   middleLane: {fileID: 1357832596}
   leftLane: {fileID: 498344855}
   rightLane: {fileID: 1332796445}
+  playerBody: {fileID: 1204207648}
   hSpeed: 1
   vSpeed: 2
 --- !u!1 &987638383

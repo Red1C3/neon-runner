@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private Transform middleLane,leftLane,rightLane;
+    [SerializeField] private Transform middleLane,leftLane,rightLane,playerBody;
     [SerializeField] private float hSpeed=1,vSpeed=1;
     private float _hFac,_vFac;
     private Transform _currentLane,_lanes;
@@ -95,6 +95,10 @@ public class Player : MonoBehaviour
         transform.position = new Vector3(
             Mathf.Lerp(transform.position.x,_currentLane.position.x,_hFac),
             Mathf.Lerp(transform.position.y,_currentLane.position.y,_vFac)
+        );
+        playerBody.position = new Vector3(
+            transform.position.x,
+            Mathf.Max(0,transform.position.y - 1)
         );
     }
     public void OnTriggerEnter(Collider other)
