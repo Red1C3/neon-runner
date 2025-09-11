@@ -6,7 +6,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private Transform middleLane,leftLane,rightLane,playerBody;
     [SerializeField] private float hSpeed=1,vSpeed=1;
-    [SerializeField] private AudioSource runningAudioSource;
+    [SerializeField] private AudioSource runningAudioSource,jumpAudioSource;
     private float _hFac,_vFac;
     private Transform _currentLane,_lanes;
     private const float LerpThreshold = 0.1f;
@@ -65,6 +65,7 @@ public class Player : MonoBehaviour
             _animator.SetBool(JumpBoolName,true);
             _animator.SetBool(RollBoolName,false);
             runningAudioSource.Pause();
+            jumpAudioSource.Play();
         }
 
         if (_vFac>1-LerpThreshold && _lanes.position.y.Equals(3))
