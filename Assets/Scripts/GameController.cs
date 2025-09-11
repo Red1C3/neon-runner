@@ -10,12 +10,12 @@ public class GameController : MonoBehaviour
     [SerializeField] private Player player;
     [SerializeField] private GameObject gameOverPanel;
     private float _score;
-    private AudioSource _audioSource;
+    private AudioSource[] _audioSources;
 
     public void Start()
     {
         _score = 0;
-        _audioSource=GetComponent<AudioSource>();
+        _audioSources=GetComponentsInChildren<AudioSource>();
     }
     public void LateUpdate()
     {
@@ -29,7 +29,10 @@ public class GameController : MonoBehaviour
     public void GameOver()
     {
         Time.timeScale = 0.0f;
-        _audioSource.Stop();
+        foreach (var audioSource in _audioSources)
+        {
+            audioSource.Stop();
+        }
         gameOverPanel.SetActive(true);
     }
 

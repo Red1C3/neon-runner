@@ -6,6 +6,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private Transform middleLane,leftLane,rightLane,playerBody;
     [SerializeField] private float hSpeed=1,vSpeed=1;
+    [SerializeField] private AudioSource runningAudioSource;
     private float _hFac,_vFac;
     private Transform _currentLane,_lanes;
     private const float LerpThreshold = 0.1f;
@@ -63,6 +64,7 @@ public class Player : MonoBehaviour
             _lanes.position = new Vector3(0, 3, 0);
             _animator.SetBool(JumpBoolName,true);
             _animator.SetBool(RollBoolName,false);
+            runningAudioSource.Pause();
         }
 
         if (_vFac>1-LerpThreshold && _lanes.position.y.Equals(3))
@@ -70,6 +72,7 @@ public class Player : MonoBehaviour
             _vFac = 0;
             _lanes.position = new Vector3(0, 1, 0);
             _animator.SetBool(JumpBoolName,false);
+            runningAudioSource.Play();
         }
 
         if (Input.GetKeyDown(KeyCode.DownArrow) && _vFac > LerpThreshold)
@@ -78,6 +81,7 @@ public class Player : MonoBehaviour
             _lanes.position = new Vector3(0, 0, 0);
             _animator.SetBool(RollBoolName,true);
             _animator.SetBool(JumpBoolName,false);
+            runningAudioSource.Pause();
         }
 
         if (_vFac > 1 - LerpThreshold && _lanes.position.y.Equals(0))
@@ -85,6 +89,7 @@ public class Player : MonoBehaviour
             _vFac = 0;
             _lanes.position = new Vector3(0, 1, 0);
             _animator.SetBool(RollBoolName,false);
+            runningAudioSource.Play();
         }
     }
 
