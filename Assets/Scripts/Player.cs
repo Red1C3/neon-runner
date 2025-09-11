@@ -65,7 +65,8 @@ public class Player : MonoBehaviour
             _animator.SetBool(JumpBoolName,true);
             _animator.SetBool(RollBoolName,false);
             runningAudioSource.Pause();
-            jumpAudioSource.Play();
+            if(Time.timeScale.Equals(1.0f))
+                jumpAudioSource.Play();
         }
 
         if (_vFac>1-LerpThreshold && _lanes.position.y.Equals(3))
@@ -124,5 +125,6 @@ public class Player : MonoBehaviour
     public void SetAnimationPlaybackSpeed(float speed)
     {
         _animator.speed = speed;
+        runningAudioSource.pitch = Mathf.Min(1.5f,speed);
     }
 }
