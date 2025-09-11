@@ -58,7 +58,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.UpArrow) && _vFac>LerpThreshold)
+        if (Input.GetKeyDown(KeyCode.UpArrow) && transform.position.y<1.5f)
         {
             _vFac = 0;
             _lanes.position = new Vector3(0, 3, 0);
@@ -75,7 +75,7 @@ public class Player : MonoBehaviour
             runningAudioSource.Play();
         }
 
-        if (Input.GetKeyDown(KeyCode.DownArrow) && _vFac > LerpThreshold)
+        if (Input.GetKeyDown(KeyCode.DownArrow) && transform.position.y>0.5f)
         {
             _vFac = 0;
             _lanes.position = new Vector3(0, 0, 0);
