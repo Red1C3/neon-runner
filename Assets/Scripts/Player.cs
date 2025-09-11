@@ -6,7 +6,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private Transform middleLane,leftLane,rightLane,playerBody;
     [SerializeField] private float hSpeed=1,vSpeed=1;
-    [SerializeField] private AudioSource runningAudioSource,jumpAudioSource;
+    [SerializeField] private AudioSource runningAudioSource,jumpAudioSource,gulpAudioSource;
     private float _hFac,_vFac;
     private Transform _currentLane,_lanes;
     private const float LerpThreshold = 0.1f;
@@ -114,6 +114,7 @@ public class Player : MonoBehaviour
             Coins++;
             Destroy(other.gameObject);
             GetComponentInParent<GameController>().AddScore(1,true);
+            gulpAudioSource.Play();
         } else if (other.transform.parent.tag.Equals(PlaneController.OBSTACLES_TAG))
         {
             GetComponentInParent<GameController>().GameOver();
