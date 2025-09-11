@@ -19,7 +19,7 @@ public class GameController : MonoBehaviour
     {
         coinsText.text=player.Coins.ToString();
         scoreText.text = Mathf.RoundToInt(_score).ToString();
-        gameOverCoinsText.text="Coins "+player.Coins;
+        gameOverCoinsText.text="Soda "+player.Coins;
         gameOverScoreText.text= "Score "+Mathf.RoundToInt(_score);
         player.SetAnimationPlaybackSpeed(terrainController.speed/terrainController.GetInitialSpeed());
     }

@@ -173,7 +173,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 117950502645369974}
   m_Father: {fileID: 6158150747333118008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4713384977153756092
@@ -191,7 +192,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6792896896793870499}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -250,6 +251,80 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &444081914785885085
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6983638073567770397}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.72194177
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.17414907
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.4242796
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.5181303
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -136.282
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 216.72101
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -123.83499
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+      propertyPath: m_Name
+      value: Fizzi Drink
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+--- !u!4 &117950502645369974 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7a85f4dd2af2b7673a500ca3edd39505, type: 3}
+  m_PrefabInstance: {fileID: 444081914785885085}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7939978917823134555
 PrefabInstance:
   m_ObjectHideFlags: 0
