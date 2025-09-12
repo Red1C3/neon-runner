@@ -23,6 +23,7 @@ public class GameController : MonoBehaviour
     {
         _score = 0;
         _audioSources=GetComponentsInChildren<AudioSource>();
+        Cursor.visible = false;
     }
 
     public void FixedUpdate()
@@ -68,6 +69,7 @@ public class GameController : MonoBehaviour
         }
         gameOverPanel.SetActive(true);
         _gameOver=true;
+        Cursor.visible = true;
     }
 
     public void ReloadScene()
