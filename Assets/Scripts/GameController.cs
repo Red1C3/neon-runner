@@ -5,7 +5,9 @@ using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI coinsText,scoreText,gameOverCoinsText,gameOverScoreText;
+    [SerializeField] private TextMeshProUGUI coinsText,scoreText,
+        gameOverCoinsText,gameOverScoreText,gameOverHighScoreText;
+    
     [SerializeField] private TerrainController terrainController;
     [SerializeField] private Player player;
     [SerializeField] private GameObject gameOverPanel;
@@ -15,6 +17,7 @@ public class GameController : MonoBehaviour
     private const float DistanceFactor = 1.0f / 50.0f;
     private const float GateLowerZ = -6.0f,GateUpperZ = 0.0f;
     private const string SceneName="Scenes/ArcadeGameplay";
+    private bool _gameOver=false;
 
     public void Start()
     {
@@ -37,10 +40,18 @@ public class GameController : MonoBehaviour
 
     public void LateUpdate()
     {
+        if (_gameOver)
+        {
+            if (Mathf.RoundToInt(_score) > PlayerPrefs.GetInt("HighScore"))
+            {
+                PlayerPrefs.SetInt("HighScore", Mathf.RoundToInt(_score));
+            }
+        }
         coinsText.text=player.Coins.ToString();
         scoreText.text = Mathf.RoundToInt(_score).ToString();
         gameOverCoinsText.text="Soda "+player.Coins;
         gameOverScoreText.text= "Score "+Mathf.RoundToInt(_score);
+        gameOverHighScoreText.text="HighScore "+PlayerPrefs.GetInt("HighScore");
         player.SetAnimationPlaybackSpeed(terrainController.speed/terrainController.GetInitialSpeed());
         if (Input.GetKey("escape"))
         {
@@ -56,6 +67,7 @@ public class GameController : MonoBehaviour
             audioSource.Stop();
         }
         gameOverPanel.SetActive(true);
+        _gameOver=true;
     }
 
     public void ReloadScene()
