@@ -9,6 +9,7 @@ TagManager:
   - Coin
   - Score
   - Coins
+  - Tunnel
   layers:
   - Default
   - TransparentFX

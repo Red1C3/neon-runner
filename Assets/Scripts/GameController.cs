@@ -9,6 +9,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private TerrainController terrainController;
     [SerializeField] private Player player;
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private Transform[] gates;
     private float _score;
     private AudioSource[] _audioSources;
 
@@ -17,6 +18,20 @@ public class GameController : MonoBehaviour
         _score = 0;
         _audioSources=GetComponentsInChildren<AudioSource>();
     }
+
+    public void FixedUpdate()
+    {
+        foreach (var gate in gates)
+        {
+            var distanceToPlayer =  gate.position.z- player.transform.position.z;
+            gate.localPosition = new Vector3(
+                gate.localPosition.x,
+                Mathf.Lerp(-3,3.4f,distanceToPlayer/50.0f),
+                gate.localPosition.z
+                );
+        }
+    }
+
     public void LateUpdate()
     {
         coinsText.text=player.Coins.ToString();
