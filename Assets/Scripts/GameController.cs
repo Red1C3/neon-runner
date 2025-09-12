@@ -42,6 +42,10 @@ public class GameController : MonoBehaviour
         gameOverCoinsText.text="Soda "+player.Coins;
         gameOverScoreText.text= "Score "+Mathf.RoundToInt(_score);
         player.SetAnimationPlaybackSpeed(terrainController.speed/terrainController.GetInitialSpeed());
+        if (Input.GetKey("escape"))
+        {
+            Application.Quit();
+        }
     }
 
     public void GameOver()
