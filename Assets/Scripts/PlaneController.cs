@@ -4,9 +4,9 @@ public class PlaneController : MonoBehaviour
 {
     [SerializeField] private GameObject barrierPrefab,barPrefab;
     [SerializeField] private int columnsCount=10;
-    public const string OBSTACLES_TAG = "Obstacles";
+    public const string ObstaclesTag = "Obstacles";
     private Transform[][] _spawnPoints;
-    void Start()
+    public void Start()
     {
         _spawnPoints = new Transform[columnsCount][];
         var zStep = 0.0f;
@@ -39,12 +39,12 @@ public class PlaneController : MonoBehaviour
 
     public void RebuildPlane()
     {
-        var obstecales=GameObject.FindGameObjectsWithTag(OBSTACLES_TAG);
-        foreach (var obstecale in obstecales)
+        var obstacles=GameObject.FindGameObjectsWithTag(ObstaclesTag);
+        foreach (var obstacle in obstacles)
         {
-            if (obstecale.transform.parent.parent == transform)
+            if (obstacle.transform.parent.parent == transform)
             {
-                Destroy(obstecale.gameObject);
+                Destroy(obstacle.gameObject);
             }
         }
 

@@ -9,10 +9,12 @@ public class TerrainController : MonoBehaviour
     private PlaneController[] _planes;
     public float speed;
     public float DistanceTraveled { get; private set; }
+    private GameController _gameController;
     void Start()
     {
         speed = initialSpeed;
         _planes = GetComponentsInChildren<PlaneController>();
+        _gameController=GetComponentInParent<GameController>();
     }
 
     public void Update()
@@ -28,7 +30,7 @@ public class TerrainController : MonoBehaviour
             }
         }
         speed+=Time.deltaTime*speedMultiplier;
-        GetComponentInParent<GameController>().AddScore(Time.deltaTime*speed,false);
+        _gameController.AddScore(Time.deltaTime*speed,false);
     }
     public void FixedUpdate()
     {

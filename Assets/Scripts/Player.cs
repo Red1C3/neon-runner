@@ -11,6 +11,8 @@ public class Player : MonoBehaviour
     private Animator _animator;
     private const string JumpBoolName = "Jump";
     private const string RollBoolName = "Roll";
+    private const float JumpHeight = 3.0f;
+    private GameController _gameController;
     public int Coins { private set; get; }
     public void Start()
     {
@@ -20,6 +22,7 @@ public class Player : MonoBehaviour
         _currentLane = middleLane;
         _lanes = _currentLane.parent;
         _animator=GetComponentInChildren<Animator>();
+        _gameController=GetComponentInParent<GameController>();
     }
 
     public void Update()
@@ -59,7 +62,7 @@ public class Player : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.UpArrow) && transform.position.y<1.5f)
         {
             _vFac = 0;
-            _lanes.position = new Vector3(0, 3, 0);
+            _lanes.position = Vector3.up * JumpHeight;
             _animator.SetBool(JumpBoolName,true);
             _animator.SetBool(RollBoolName,false);
             runningAudioSource.Pause();
@@ -70,7 +73,7 @@ public class Player : MonoBehaviour
         if (_vFac>1-LerpThreshold && _lanes.position.y.Equals(3))
         {
             _vFac = 0;
-            _lanes.position = new Vector3(0, 1, 0);
+            _lanes.position = Vector3.up;
             _animator.SetBool(JumpBoolName,false);
             runningAudioSource.Play();
         }
@@ -78,7 +81,7 @@ public class Player : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.DownArrow) && transform.position.y>0.5f)
         {
             _vFac = 0;
-            _lanes.position = new Vector3(0, 0, 0);
+            _lanes.position =Vector3.zero;
             _animator.SetBool(RollBoolName,true);
             _animator.SetBool(JumpBoolName,false);
             runningAudioSource.Pause();
@@ -87,7 +90,7 @@ public class Player : MonoBehaviour
         if (_vFac > 1 - LerpThreshold && _lanes.position.y.Equals(0))
         {
             _vFac = 0;
-            _lanes.position = new Vector3(0, 1, 0);
+            _lanes.position = Vector3.up;
             _animator.SetBool(RollBoolName,false);
             runningAudioSource.Play();
         }
@@ -112,11 +115,11 @@ public class Player : MonoBehaviour
         {
             Coins++;
             Destroy(other.gameObject);
-            GetComponentInParent<GameController>().AddScore(1,true);
+            _gameController.AddScore(1,true);
             gulpAudioSource.Play();
-        } else if (other.transform.parent.tag.Equals(PlaneController.OBSTACLES_TAG))
+        } else if (other.transform.parent.tag.Equals(PlaneController.ObstaclesTag))
         {
-            GetComponentInParent<GameController>().GameOver();
+            _gameController.GameOver();
         }
     }
 

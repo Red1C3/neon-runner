@@ -12,6 +12,9 @@ public class GameController : MonoBehaviour
     [SerializeField] private Transform[] gates;
     private float _score;
     private AudioSource[] _audioSources;
+    private const float DistanceFactor = 1.0f / 50.0f;
+    private const float GateLowerZ = -6.0f,GateUpperZ = 0.0f;
+    private const string SceneName="Scenes/ArcadeGameplay";
 
     public void Start()
     {
@@ -26,7 +29,7 @@ public class GameController : MonoBehaviour
             var distanceToPlayer =  gate.position.z- player.transform.position.z;
             gate.localPosition = new Vector3(
                 gate.localPosition.x,
-                Mathf.Lerp(-6,0,distanceToPlayer/50.0f),
+                Mathf.Lerp(GateLowerZ,GateUpperZ,distanceToPlayer*DistanceFactor),
                 gate.localPosition.z
                 );
         }
@@ -53,7 +56,7 @@ public class GameController : MonoBehaviour
 
     public void ReloadScene()
     {
-        SceneManager.LoadScene("Scenes/ArcadeGameplay");
+        SceneManager.LoadScene(SceneName);
         Time.timeScale = 1.0f;
     }
 
