@@ -26,7 +26,7 @@ public class GameController : MonoBehaviour
             var distanceToPlayer =  gate.position.z- player.transform.position.z;
             gate.localPosition = new Vector3(
                 gate.localPosition.x,
-                Mathf.Lerp(-3,3.4f,distanceToPlayer/50.0f),
+                Mathf.Lerp(-6,0,distanceToPlayer/50.0f),
                 gate.localPosition.z
                 );
         }
